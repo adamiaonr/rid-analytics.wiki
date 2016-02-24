@@ -117,9 +117,9 @@ This will yield the following DAG:
 Here's how you roughly read it:
 
 * Each node in the DAG corresponds to a particular **lookup outcome**, i.e. the outcome of an RID lookup at some router lying in one of the possible paths of an RID packet. An RID lookup can yield the following outcomes:
-	* `TPO`: Lookup **O**nly returns TRUE positive entries. The packet is correctly forwarded.
+	* `TPO`: Lookup **O**nly returns TRUE postive entries. The packet is correctly forwarded.
 	* `SFP`: Lookup yields a **S**ingle match, and it's a FALSE positive. The packet is incorrectly forwarded.
-	* `MHS`: Lookup yields multiple matches (or **H**its), all pointing to the **S**ame interface. This could include both TRUE and FALSE positives. If there are TRUE positives in the table, the packet is correctly forwarded; if not, the packet is incorrectly forwarded.
+	* `MHS`: Lookup yields **M**ultiple matches (or **H**its), all pointing to the **S**ame interface. This could include both TRUE and FALSE positives. If there are TRUE positives in the table, the packet is correctly forwarded; if not, the packet is incorrectly forwarded.
 	* `MHD`: Lookup yields multiple matches, pointing to **D**ifferent interface. A FP is detected mid-way. The packet is immediately relayed.
 	* `DEF`: Lookup cannot find a positive entry in the RID table, either FALSE or TRUE. Packet is either sent to the tier above OR dropped (if we're already at the top tier).
 * `ORI00`: Root of the DAG, the initial outcome (i.e. 'the request is issued by R<sub>1</sub>').
