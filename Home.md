@@ -48,7 +48,7 @@ Open Terminal and run the following list of commands:
 
 `$ make`
 
-`$ bash run-example.sh --clean --config-dir test/configs/example --data-dir test/data/example --graph-dir test/graphs/example`
+`$ bash run-example.sh --config-dir test/configs/example --data-dir test/data/example --graph-dir test/graphs/example`
 
 ## Output
 
